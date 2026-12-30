@@ -9,8 +9,8 @@ Never give an AI tool passwords, keys or other people's personal data.
 | | |
 |---|---|
 | **Tool** | Gemini |
-| **What I asked** | After drafting `use-case-diagram.puml` and the UC2 specification for `Tutoring Marketplace`, I asked for a consistency review against the four classic use-case mistakes and extension completeness. |
-| **What I accepted** | Kept `Video-call Service` on the right side of the system boundary and added extension `6a` for a Video-call Service outage fallback. |
-| **What I rejected, and why** | Rejected adding a separate `Log In` use case and a `Time` actor for lesson expiry. Login is a precondition, and expiry is a business rule, not an actor's goal. |
+| **What I asked** | For `Tutoring Marketplace`, I used Gemini as a reviewer after completing my first draft of `use-case-diagram.puml` and the `UC2 Book Lesson` specification. I asked it to point out goal-level use cases, actor placement, and missing or malformed extension cases. |
+| **What I accepted** | Gemini confirmed that the external actor should remain outside the system boundary. I clarified the `6a` fallback so that a Video-call Service outage does not discard an already requested lesson. |
+| **What I rejected, and why** | I did not accept the suggested `Log In` use case or a separate `Time` actor for expired lessons. Sign-in belongs in the precondition of `UC2`, while lesson expiration is a domain rule enforced later by the state model rather than a goal initiated by a person or system. |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
