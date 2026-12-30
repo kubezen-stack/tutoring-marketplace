@@ -8,9 +8,9 @@ Never give an AI tool passwords, keys or other people's personal data.
 
 | | |
 |---|---|
-| **Tool** | Copilot SDK in VS Code |
-| **What I asked** | To prepare the complete Lab 1 model for the Tutoring Marketplace, including the front page, use-case diagram, specification, and AI log. |
-| **What I accepted** | The actor names Learner, Tutor and Video-call Service; four lesson-oriented goals; and the Book Lesson specification with its three extensions. I checked the names and diagram structure against the Lab 1 checklist. |
-| **What I rejected, and why** | I did not add Log in as a use case. It is a precondition of Book Lesson rather than a separate user goal. |
+| **Tool** | Gemini |
+| **What I asked** | After drafting `use-case-diagram.puml` and the UC2 specification for `Tutoring Marketplace`, I asked for a consistency review against the four classic use-case mistakes and extension completeness. |
+| **What I accepted** | Kept `Video-call Service` on the right side of the system boundary and added extension `6a` for a Video-call Service outage fallback. |
+| **What I rejected, and why** | Rejected adding a separate `Log In` use case and a `Time` actor for lesson expiry. Login is a precondition, and expiry is a business rule, not an actor's goal. |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
