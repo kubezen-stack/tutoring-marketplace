@@ -1,15 +1,18 @@
-# Name of Your System
+# Tutoring Marketplace
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Tutoring Marketplace is a small platform where learners find tutors and request individual or group lessons.
+Learners can compare tutor profiles and choose a suitable time slot; tutors publish their subjects and manage their
+availability. Today this is usually coordinated through chat, social networks and spreadsheets, where double
+bookings and missed messages are common. The system centralizes requests, lesson statuses and notifications so
+that both sides have one reliable plan.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Романюк Максим, Група ІПЗ-33 |
+| **Roles** | Learner, Tutor |
+| **Main use case** | UC2 Book Lesson |
+| **Entity with a life cycle** | Lesson: Requested → Confirmed, Cancelled, Completed or Expired |
+| **External system** | Video-call Service |
 
 ## Labs
 
@@ -30,7 +33,5 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | A learner has at most one active lesson request for the same tutor and time slot. |
+| BR-2 | A tutor can confirm a lesson only when the time slot is still available. |

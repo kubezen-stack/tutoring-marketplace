@@ -2,21 +2,23 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor "Learner" as Learner
+actor "Tutor" as Tutor
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "Tutoring Marketplace" {
+  usecase "Find Tutor" as UC1
+  usecase "Book Lesson" as UC2
+  usecase "Cancel Lesson" as UC3
+  usecase "Manage Availability" as UC4
+  usecase "Confirm Lesson" as UC5
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "Video-call\nService" as Ext <<system>>
 
-R1 -- UC1
-R1 -- UC2
-R2 -- UC3
-R2 -- UC4
+Learner -- UC1
+Learner -- UC2
+Learner -- UC3
+Tutor -- UC4
+Tutor -- UC5
 UC2 -- Ext
 @enduml

@@ -8,33 +8,33 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Learner** | primary, a person | find a suitable tutor, book a lesson and cancel a booking |
+| **Tutor** | primary, a person | publish availability, confirm lesson requests and manage a lesson |
+| **Video-call Service** | supporting, an external system | create a meeting room for a confirmed lesson |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC2 Book Lesson
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Learner |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | The learner is signed in and the tutor profile is active. |
+| **Success guarantee** | A Lesson with status Requested is stored for this learner, tutor and time slot. A notification for the tutor is stored and will be sent. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Learner chooses a tutor and an available time slot.
+2. System shows the tutor, subject, lesson duration and price.
+3. Learner confirms the lesson details and submits the booking request.
+4. System checks that the learner has no duplicate active request for this tutor and slot and that the slot is still available.
+5. System stores the lesson with status Requested.
+6. System asks the Video-call Service to reserve a meeting room for the lesson.
+7. System stores the tutor notification and shows the learner the lesson and its status.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **4a.** The learner already has an active request for the same tutor and time slot: System refuses the new request and shows the existing lesson. The use case ends.
+- **4b.** The slot was booked by another learner while this page was open: System says that the slot is no longer available. The use case continues at step 1.
+- **6a.** The Video-call Service cannot create a meeting room now: System keeps the Requested lesson and schedules meeting-room creation for later. The use case continues at step 7.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+**Words used above.** An available slot is a time interval that the tutor has published and that has no confirmed or pending lesson. An active lesson request is a Lesson whose status is Requested or Confirmed.
