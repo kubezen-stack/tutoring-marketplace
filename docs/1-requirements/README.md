@@ -10,7 +10,7 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 |---|---|---|
 | **Learner** | primary, a person | find a suitable tutor, book a lesson and cancel a booking |
 | **Tutor** | primary, a person | publish availability, confirm lesson requests and manage a lesson |
-| **Video-call Service** | supporting, an external system | create a meeting room for a confirmed lesson |
+| **Video-call Service** | supporting, an external system | create a meeting room for a lesson |
 
 ## Use case specification: UC2 Book Lesson
 

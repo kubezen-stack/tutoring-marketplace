@@ -34,6 +34,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 | # | Rule |
 |---|---|
 | BR-1 | A learner has at most one active lesson request for the same tutor and time slot. |
-| BR-2 | A tutor can confirm a lesson only when the time slot is still available. |
+| BR-2 | A tutor can confirm a Requested lesson only while its time-slot reservation is valid and no other active lesson uses the slot. |
 | BR-3 | An unconfirmed lesson request expires after 30 minutes, allowing the learner to choose another slot. |
 | BR-4 | A learner can cancel a lesson while it is Requested or Confirmed. |
+| BR-5 | A time slot can have at most one active lesson (Requested or Confirmed); cancelled, completed and expired lessons do not block it. |

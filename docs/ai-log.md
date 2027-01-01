@@ -20,6 +20,15 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **Tool** | Gemini |
 | **What I asked** | I asked you to derive a class diagram and ERD from the completed Lab 1 vocabulary for `Tutoring Marketplace`. I also asked for a consistency check of multiplicities, primary and foreign keys, derived fields, and the rules that keys cannot enforce. |
 | **What I accepted** | I kept `Learner`, `Tutor`, `Subject`, `TimeSlot`, `Lesson`, and `LessonStatus` as domain concepts and mapped one-to-many relations to foreign keys, while representing Tutor-Subject as a join table. |
-| **What I rejected, and why** | I did not add software concepts such as `Database`, `Controller`, or `NotificationManager` to the domain model, and I did not store `isAvailable` as a derived fact of booked lessons; availability remains a value of `TimeSlot` for this model. |
+| **What I rejected, and why** | I left software components such as `Database`, `Controller`, and `NotificationManager` out of the domain model. The model now distinguishes a tutor-published slot (`isPublished`) from booking eligibility, which also depends on active lessons. |
+
+## Lab 3 — 2026-12-30
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Checked the UC2 sequence, `Lesson` state machine and 5×4 state-event table for missing paths, invalid transitions and slot-reservation edge cases. |
+| **What I accepted** | Added extensions 4a, 4b and 6a; a Requested lesson reserves its slot, while cancellation or expiry releases it without erasing lesson history. |
+| **What I rejected, and why** | Rejected cancelling a booking when the Video-call Service is unavailable—the lesson stays Requested and room creation is retried. Expiry remains a timer event, not a separate actor action. |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
