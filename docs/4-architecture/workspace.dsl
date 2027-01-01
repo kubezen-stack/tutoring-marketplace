@@ -1,32 +1,33 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Tutoring Marketplace" "A platform where learners find tutors and request lessons." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        learner = person "Learner" "Finds tutors and requests lessons."
+        tutor = person "Tutor" "Publishes availability and manages lesson requests."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        tutoringMarketplace = softwareSystem "Tutoring Marketplace" "Helps learners find tutors, request lessons, and track lesson status." {
+            webApp = container "Web App" "Browser interface for searching tutors, choosing time slots, and managing lessons." "HTML, JavaScript" "Browser"
+            api = container "API" "Applies booking rules, manages lesson status, and retries video-room creation." "Python"
+            database = container "Database" "Stores profiles, availability, lessons, notifications, and pending retry jobs." "SQLite" "Database"
+
+            webApp -> api "Sends requests and displays results" "JSON/HTTPS"
+            api -> database "Reads and writes marketplace data" "SQL"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        videoCallService = softwareSystem "Video-call Service" "Creates meeting rooms for lessons." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        learner -> webApp "Searches for tutors and requests lessons" "HTTPS"
+        tutor -> webApp "Publishes availability and manages lessons" "HTTPS"
+        api -> videoCallService "Creates meeting rooms and retries failed requests" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext tutoringMarketplace "context" {
             include *
-            autolayout tb
+            autolayout lr
         }
-        container yourSystem "containers" {
+        container tutoringMarketplace "containers" {
             include *
-            autolayout tb
+            autolayout lr
         }
         styles {
             element "Person" {

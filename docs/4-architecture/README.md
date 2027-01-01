@@ -1,7 +1,6 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is in [workspace.dsl](workspace.dsl) (Structurizr DSL). Both diagrams are views of that same model.
 
 ## System context view
 
@@ -13,22 +12,24 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript in a browser | Lets learners find tutors, inspect available slots and request lessons; lets tutors publish availability and manage lessons. |
+| **API** | Python | Enforces booking and lesson rules, stores notifications, contacts the Video-call Service and retries failed room requests. |
+| **Database** | SQLite | Stores marketplace data, lesson history and pending room-creation retry jobs. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Persist video-room retries in SQLite
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** UC2 step 6 asks the Video-call Service to create a meeting room. Extension 6a requires the system to keep
+the lesson Requested and retry room creation later if that service is unavailable. An in-memory retry could be lost
+when the API restarts, while a separate message broker would add another service to deploy and operate for this MVP.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** The API stores failed room-creation attempts as retry jobs in SQLite and processes them in the background.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ Pending retries survive API restarts without adding a broker container; the lesson stays Requested as required by extension 6a.
+- ✗ The API must manage retry scheduling and job state, and SQLite's write throughput limits how far this design scales.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** An in-memory retry was rejected because it is not durable. A separate message broker
+was deferred because its operational cost is not justified for this small MVP.
